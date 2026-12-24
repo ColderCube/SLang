@@ -1,0 +1,27 @@
+// line comment: full lexer verification from disk
+/* outer /* nested */ comment */
+
+@inline
+fn add(a: i32, b: i32) -> f64 {
+    const MASK: u32 = 0xFF_00 | 0b1010_0101 | 0o755;
+    var x: f64 = 3.14 + 2.5e-3;
+    var y: f64 = 1.7e+20;
+    var c1: char = 'A';
+    var c2: char = '\n';
+    var c3: char = 'é';
+    var s1: str = "plain string";
+    var s2: str = "hello\tworld\u{1F680}";
+    var _ = (a << 2) >> 1;
+    if (a == b && a != 0 || a <= 10 && b >= 0) {
+        return (a + b) as f64;
+    }
+    return x;
+}
+
+fn main() -> i32 {
+    var res: f64 = add(10, 20);
+    if (res > 0.0) {
+        return 0;
+    }
+    return 1;
+}
