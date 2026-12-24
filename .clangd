@@ -1,0 +1,2 @@
+CompileFlags:
+    Add: [-std=c17, -Walli, -Wextra, -Wpedantic, -Wconversion-safe]
